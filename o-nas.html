@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Runiq je bezplatný český průvodce světem běhání. Zjistěte, proč projekt vznikl a co vám nabízí.">
+  <title>O nás – projekt Runiq | Runiq</title>
+  <link rel="icon" type="image/png" href="img/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..900&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body class="theme-green">
+  <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 btn btn-primary" href="#obsah">Přeskočit na obsah</a>
+  <nav class="navbar navbar-expand-lg rq-navbar sticky-top" aria-label="Hlavní navigace">
+    <div class="container-fluid container-rq px-3 px-sm-4 px-lg-5">
+      <a class="rq-logo" href="index.html" aria-label="Runiq – úvod">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.1 7.9 12.5 10"/><path d="M17.4 10.1 16 12"/><path d="M2 16a2 2 0 0 0 2 2h13c2.8 0 5-2.2 5-5a2 2 0 0 0-2-2c-.8 0-1.6-.2-2.2-.7l-6.2-4.2c-.4-.3-.9-.2-1.3.1 0 0-.6.8-1.2 1.1a3.5 3.5 0 0 1-4.2.1C4.4 7 3.7 6.3 3.7 6.3A.92.92 0 0 0 2 7Z"/><path d="M2 11c0 1.7 1.3 3 3 3h7"/></svg>
+        <span>Runiq</span>
+      </a>
+      <div class="d-flex align-items-center gap-1 order-lg-last ms-auto ms-lg-3">
+        <button class="navbar-toggler btn-icon" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Přepnout menu">
+          <i class="bi bi-list fs-2"></i>
+        </button>
+      </div>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-lg-auto gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="tepove-zony.html"><i class="bi bi-heart-pulse"></i>Tepové zóny</a></li>
+          <li class="nav-item"><a class="nav-link" href="vybaveni.html"><i class="bi bi-bag"></i>Vybavení</a></li>
+          <li class="nav-item"><a class="nav-link" href="zavody.html"><i class="bi bi-trophy"></i>Závody</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="o-nas.html"><i class="bi bi-people"></i>O nás</a></li>
+          <li class="nav-item"><a class="nav-link" href="kontakt.html"><i class="bi bi-envelope"></i>Kontakt</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="obsah">
+    <div class="container-fluid container-rq px-3 px-sm-4 px-lg-5 rq-breadcrumb">
+      <nav aria-label="Drobečková navigace">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html"><i class="bi bi-house me-1"></i>Úvod</a></li>
+          <li class="breadcrumb-item active" aria-current="page">O nás</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="page-head container-fluid container-rq px-3 px-sm-4 px-lg-5">
+      <h1 class="page-title">Běhání bez<br><span class="text-blue">zbytečné složitosti</span></h1>
+      <p class="page-lead">Runiq je bezplatný český průvodce pro všechny, kdo chtějí začít běhat nebo trénovat chytřeji. Žádné registrace, žádné reklamy – jen nástroje, které opravdu pomáhají.</p>
+    </header>
+
+    <!-- Mission -->
+    <section class="container-fluid container-rq px-3 px-sm-4 px-lg-5 pb-5">
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-7">
+          <div class="rq-card p-4 p-lg-5 h-100">
+            <span class="badge rounded-pill text-bg-primary mb-3">Naše mise</span>
+            <h2 class="fs-2 fw-bold mb-3">Proč Runiq vznikl?</h2>
+            <p class="text-gray">Na začátku stojí jednoduchá otázka, kterou si klade skoro každý nový běžec: <em>„Běhám správně?"</em> Odpovědi na internetu bývají roztříštěné, v angličtině nebo schované za placené aplikace.</p>
+            <p class="text-gray">Runiq proto spojuje to nejdůležitější na jednom místě a v češtině – kalkulačku tepových zón podle Karvonenovy metody, kvíz pro výběr běžeckých bot a přehled závodů, na které se můžete připravit.</p>
+            <p class="text-gray mb-0">Tato verze webu vznikla jako <strong class="text-body">školní projekt</strong> postavený na frameworku Bootstrap 5.</p>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="rq-card p-4 p-lg-5 h-100">
+            <h2 class="fs-4 fw-bold mb-4">Runiq v číslech</h2>
+            <div class="d-grid gap-4">
+              <div class="d-flex align-items-center gap-3"><div class="icon-box"><i class="bi bi-heart-pulse"></i></div><div><div class="stat-value">5 zón</div><div class="small text-gray">přesně spočítaných pro váš tep</div></div></div>
+              <div class="d-flex align-items-center gap-3"><div class="icon-box"><i class="bi bi-bag"></i></div><div><div class="stat-value">8 modelů bot</div><div class="small text-gray">v kvízu pro silnici i trail</div></div></div>
+              <div class="d-flex align-items-center gap-3"><div class="icon-box"><i class="bi bi-trophy"></i></div><div><div class="stat-value">55+ závodů</div><div class="small text-gray">po celé České republice</div></div></div>
+              <div class="d-flex align-items-center gap-3"><div class="icon-box"><i class="bi bi-currency-exchange"></i></div><div><div class="stat-value">0 Kč</div><div class="small text-gray">vše zdarma a bez registrace</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values -->
+    <section class="section bg-surface">
+      <div class="container-fluid container-rq px-3 px-sm-4 px-lg-5">
+        <div class="text-center mb-5">
+          <h2 class="section-title mb-3">Na čem nám záleží</h2>
+          <p class="text-gray mb-0">Tři principy, podle kterých Runiq stavíme.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="rq-card hover p-4 p-lg-5 h-100">
+              <div class="icon-box mb-4"><i class="bi bi-lightbulb"></i></div>
+              <h3 class="fs-4 fw-bold mb-3">Jednoduchost</h3>
+              <p class="text-gray mb-0">Každý nástroj zvládnete za méně než minutu. Žádné složité tabulky ani odborný žargon.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="rq-card hover p-4 p-lg-5 h-100">
+              <div class="icon-box mb-4"><i class="bi bi-journal-check"></i></div>
+              <h3 class="fs-4 fw-bold mb-3">Ověřené postupy</h3>
+              <p class="text-gray mb-0">Výpočty vycházejí z uznávaných metod, jako je Karvonenův vzorec a tepová rezerva.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="rq-card hover p-4 p-lg-5 h-100">
+              <div class="icon-box mb-4"><i class="bi bi-phone"></i></div>
+              <h3 class="fs-4 fw-bold mb-3">Na každém zařízení</h3>
+              <p class="text-gray mb-0">Web funguje na mobilu, tabletu i počítači – s rychlým načítáním a bez registrace.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What we offer -->
+    <section class="section">
+      <div class="container-fluid container-rq px-3 px-sm-4 px-lg-5">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-5">
+            <h2 class="section-title mb-3">Co u nás najdete</h2>
+            <p class="text-gray mb-4">Všechny části webu na jednom místě. Vyberte si, kde chcete začít.</p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="kontakt.html" class="btn btn-primary"><i class="bi bi-envelope me-2"></i>Napište nám</a>
+              <a href="index.html#faq" class="btn btn-outline-secondary"><i class="bi bi-question-circle me-2"></i>Časté dotazy</a>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="list-group rq-card overflow-hidden p-0">
+              <a href="tepove-zony.html" class="list-group-item list-group-item-action d-flex align-items-center gap-3 p-4 bg-transparent">
+                <div class="icon-box"><i class="bi bi-heart-pulse"></i></div>
+                <div class="flex-grow-1"><h3 class="fs-5 fw-bold mb-1">Tepové zóny</h3><p class="small text-gray mb-0">Kalkulačka, vysvětlení zón a ukázkový tréninkový týden.</p></div>
+                <i class="bi bi-chevron-right text-gray"></i>
+              </a>
+              <a href="vybaveni.html" class="list-group-item list-group-item-action d-flex align-items-center gap-3 p-4 bg-transparent">
+                <div class="icon-box"><i class="bi bi-bag"></i></div>
+                <div class="flex-grow-1"><h3 class="fs-5 fw-bold mb-1">Vybavení</h3><p class="small text-gray mb-0">Kvíz ve 3 krocích a přehled bot s detaily.</p></div>
+                <i class="bi bi-chevron-right text-gray"></i>
+              </a>
+              <a href="zavody.html" class="list-group-item list-group-item-action d-flex align-items-center gap-3 p-4 bg-transparent">
+                <div class="icon-box"><i class="bi bi-trophy"></i></div>
+                <div class="flex-grow-1"><h3 class="fs-5 fw-bold mb-1">Závody <span class="badge rounded-pill text-bg-success ms-1 align-middle" style="font-size:.6rem">Nové</span></h3><p class="small text-gray mb-0">Vyhledávání a řazení více než 50 závodů.</p></div>
+                <i class="bi bi-chevron-right text-gray"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rq-footer mt-auto">
+    <div class="container-fluid container-rq px-3 px-sm-4 px-lg-5">
+      <div class="row gy-5 align-items-center">
+        <div class="col-lg-5">
+          <a class="rq-logo mb-3" href="index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:1.5rem;height:1.5rem"><path d="M14.1 7.9 12.5 10"/><path d="M17.4 10.1 16 12"/><path d="M2 16a2 2 0 0 0 2 2h13c2.8 0 5-2.2 5-5a2 2 0 0 0-2-2c-.8 0-1.6-.2-2.2-.7l-6.2-4.2c-.4-.3-.9-.2-1.3.1 0 0-.6.8-1.2 1.1a3.5 3.5 0 0 1-4.2.1C4.4 7 3.7 6.3 3.7 6.3A.92.92 0 0 0 2 7Z"/><path d="M2 11c0 1.7 1.3 3 3 3h7"/></svg>
+            <span>Runiq</span>
+          </a>
+          <p class="text-gray small mb-0 lh-lg">V běhání se s námi neztratíte. Ukážeme vám, <br>že <span class="fw-black text-blue">začít je jednodušší, než si myslíte!</span></p>
+        </div>
+        <div class="col-lg-7">
+          <div class="d-flex flex-column flex-sm-row gap-5 justify-content-lg-end">
+            <div>
+              <h2 class="fw-bold fs-6 mb-3">Průvodce</h2>
+              <ul class="list-unstyled d-grid gap-2 mb-0">
+                <li><a class="f-link" href="tepove-zony.html">Tepové zóny</a></li>
+                <li><a class="f-link" href="vybaveni.html">Vybavení</a></li>
+                <li><a class="f-link" href="zavody.html">Závody</a></li>
+              </ul>
+            </div>
+            <div>
+              <h2 class="fw-bold fs-6 mb-3">Runiq</h2>
+              <ul class="list-unstyled d-grid gap-2 mb-0">
+                <li><a class="f-link" href="o-nas.html">O nás</a></li>
+                <li><a class="f-link" href="kontakt.html">Kontakt</a></li>
+              </ul>
+            </div>
+            <form class="footer-msg" id="footerMsgForm">
+              <label for="footerMsg" class="fw-bold mb-2 ps-1 d-block">Máte dotaz?</label>
+              <div class="d-flex gap-2">
+                <textarea id="footerMsg" class="form-control" rows="1" placeholder="Napište nám..."></textarea>
+                <button type="submit" class="btn btn-primary btn-sm px-3"><i class="bi bi-send"></i><span class="visually-hidden">Odeslat</span></button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <hr class="my-4 opacity-10">
+      <p class="text-gray small text-center mb-0">© 2026 Runiq</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

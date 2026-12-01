@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Máte dotaz ohledně běhání, tepových zón nebo výběru běžeckých bot? Napište nám.">
+  <title>Kontakt – napište nám | Runiq</title>
+  <link rel="icon" type="image/png" href="img/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..900&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body class="theme-purple">
+  <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 btn btn-primary" href="#obsah">Přeskočit na obsah</a>
+  <nav class="navbar navbar-expand-lg rq-navbar sticky-top" aria-label="Hlavní navigace">
+    <div class="container-fluid container-rq px-3 px-sm-4 px-lg-5">
+      <a class="rq-logo" href="index.html" aria-label="Runiq – úvod">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.1 7.9 12.5 10"/><path d="M17.4 10.1 16 12"/><path d="M2 16a2 2 0 0 0 2 2h13c2.8 0 5-2.2 5-5a2 2 0 0 0-2-2c-.8 0-1.6-.2-2.2-.7l-6.2-4.2c-.4-.3-.9-.2-1.3.1 0 0-.6.8-1.2 1.1a3.5 3.5 0 0 1-4.2.1C4.4 7 3.7 6.3 3.7 6.3A.92.92 0 0 0 2 7Z"/><path d="M2 11c0 1.7 1.3 3 3 3h7"/></svg>
+        <span>Runiq</span>
+      </a>
+      <div class="d-flex align-items-center gap-1 order-lg-last ms-auto ms-lg-3">
+        <button class="navbar-toggler btn-icon" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Přepnout menu">
+          <i class="bi bi-list fs-2"></i>
+        </button>
+      </div>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-lg-auto gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="tepove-zony.html"><i class="bi bi-heart-pulse"></i>Tepové zóny</a></li>
+          <li class="nav-item"><a class="nav-link" href="vybaveni.html"><i class="bi bi-bag"></i>Vybavení</a></li>
+          <li class="nav-item"><a class="nav-link" href="zavody.html"><i class="bi bi-trophy"></i>Závody</a></li>
+          <li class="nav-item"><a class="nav-link" href="o-nas.html"><i class="bi bi-people"></i>O nás</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="kontakt.html"><i class="bi bi-envelope"></i>Kontakt</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="obsah">
+    <div class="container-fluid container-rq px-3 px-sm-4 px-lg-5 rq-breadcrumb">
+      <nav aria-label="Drobečková navigace">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html"><i class="bi bi-house me-1"></i>Úvod</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Kontakt</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="page-head container-fluid container-rq px-3 px-sm-4 px-lg-5">
+      <h1 class="section-title fs-1">Napište nám zprávu</h1>
+      <p class="page-lead mt-3">Máte dotaz ohledně běhání, tepových zón nebo výběru běžeckých bot? Neváhejte nás kontaktovat.</p>
+    </header>
+
+    <section class="container pb-5">
+      <div class="rq-card overflow-hidden mx-auto" style="max-width:72rem">
+        <div class="row g-0">
+          <!-- Form -->
+          <div class="col-lg-8 p-4 p-sm-5 border-end-lg">
+            <div class="d-flex align-items-center gap-3 mb-4">
+              <div class="icon-box" style="width:2.5rem;height:2.5rem;font-size:1.1rem"><i class="bi bi-envelope"></i></div>
+              <h2 class="fs-4 fw-bold mb-0">Kontaktní formulář</h2>
+            </div>
+
+            <form id="contactForm" class="needs-validation" novalidate>
+              <div class="row g-3">
+                <!-- 1 + 2: text -->
+                <div class="col-md-6">
+                  <label for="firstName" class="form-label">Jméno <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="firstName" name="firstName" placeholder="Jan" autocomplete="given-name" required minlength="2">
+                  <div class="invalid-feedback">Zadejte jméno (alespoň 2 znaky).</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="lastName" class="form-label">Příjmení <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="lastName" name="lastName" placeholder="Novák" autocomplete="family-name" required minlength="2">
+                  <div class="invalid-feedback">Zadejte příjmení.</div>
+                </div>
+
+                <!-- 3: email -->
+                <div class="col-12">
+                  <label for="email" class="form-label">E-mail <span class="text-danger">*</span></label>
+                  <div class="input-group has-validation">
+                    <span class="input-group-text"><i class="bi bi-at"></i></span>
+                    <input type="email" class="form-control" id="email" name="email" placeholder="jan@email.cz" autocomplete="email" required>
+                    <div class="invalid-feedback">Zadejte platný e-mail.</div>
+                  </div>
+                </div>
+
+                <!-- 4: message -->
+                <div class="col-12">
+                  <label for="message" class="form-label">Vaše zpráva <span class="text-danger">*</span></label>
+                  <textarea class="form-control" id="message" name="message" rows="4" placeholder="Jak vám můžeme pomoci?" required minlength="10" maxlength="1000"></textarea>
+                  <div class="invalid-feedback">Napište zprávu (alespoň 10 znaků).</div>
+                  <div class="form-text text-end" id="msgCount">0 / 1000</div>
+                </div>
+
+                <div class="col-12 pt-2">
+                  <button type="submit" class="btn btn-primary btn-lg w-100 text-uppercase"><i class="bi bi-send me-2"></i>Odeslat</button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Contact info -->
+          <aside class="col-lg-4 p-4 p-sm-5 bg-body-tertiary">
+            <h2 class="fs-5 fw-bold mb-4">Další kontakty</h2>
+            <ul class="list-unstyled d-grid gap-4 mb-4">
+              <li class="d-flex gap-3"><div class="icon-box" style="width:2.5rem;height:2.5rem;font-size:1.1rem"><i class="bi bi-envelope-at"></i></div><div><div class="small text-gray">E-mail</div><a href="mailto:info@runiq.cz" class="fw-bold text-decoration-none">info@runiq.cz</a></div></li>
+              <li class="d-flex gap-3"><div class="icon-box" style="width:2.5rem;height:2.5rem;font-size:1.1rem"><i class="bi bi-clock"></i></div><div><div class="small text-gray">Odpovídáme</div><span class="fw-bold">do 2 pracovních dnů</span></div></li>
+            </ul>
+            <div class="alert alert-accent small mb-0" role="note"><i class="bi bi-lightbulb me-1"></i>Tip: než napíšete, zkuste <a href="index.html#faq" class="alert-link">často kladené otázky</a>.</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+      <div id="savedToast" class="toast align-items-center text-bg-success border-0" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+          <div class="toast-body"><i class="bi bi-check-circle me-2"></i><span id="savedToastText">Formulář byl uložen.</span></div>
+          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Zavřít"></button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="rq-footer mt-auto">
+    <div class="container-fluid container-rq px-3 px-sm-4 px-lg-5">
+      <div class="row gy-5 align-items-center">
+        <div class="col-lg-5">
+          <a class="rq-logo mb-3" href="index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:1.5rem;height:1.5rem"><path d="M14.1 7.9 12.5 10"/><path d="M17.4 10.1 16 12"/><path d="M2 16a2 2 0 0 0 2 2h13c2.8 0 5-2.2 5-5a2 2 0 0 0-2-2c-.8 0-1.6-.2-2.2-.7l-6.2-4.2c-.4-.3-.9-.2-1.3.1 0 0-.6.8-1.2 1.1a3.5 3.5 0 0 1-4.2.1C4.4 7 3.7 6.3 3.7 6.3A.92.92 0 0 0 2 7Z"/><path d="M2 11c0 1.7 1.3 3 3 3h7"/></svg>
+            <span>Runiq</span>
+          </a>
+          <p class="text-gray small mb-0 lh-lg">V běhání se s námi neztratíte. Ukážeme vám, <br>že <span class="fw-black text-blue">začít je jednodušší, než si myslíte!</span></p>
+        </div>
+        <div class="col-lg-7">
+          <div class="d-flex flex-column flex-sm-row gap-5 justify-content-lg-end">
+            <div>
+              <h2 class="fw-bold fs-6 mb-3">Průvodce</h2>
+              <ul class="list-unstyled d-grid gap-2 mb-0">
+                <li><a class="f-link" href="tepove-zony.html">Tepové zóny</a></li>
+                <li><a class="f-link" href="vybaveni.html">Vybavení</a></li>
+                <li><a class="f-link" href="zavody.html">Závody</a></li>
+              </ul>
+            </div>
+            <div>
+              <h2 class="fw-bold fs-6 mb-3">Runiq</h2>
+              <ul class="list-unstyled d-grid gap-2 mb-0">
+                <li><a class="f-link" href="o-nas.html">O nás</a></li>
+                <li><a class="f-link" href="kontakt.html">Kontakt</a></li>
+              </ul>
+            </div>
+            <form class="footer-msg" id="footerMsgForm">
+              <label for="footerMsg" class="fw-bold mb-2 ps-1 d-block">Máte dotaz?</label>
+              <div class="d-flex gap-2">
+                <textarea id="footerMsg" class="form-control" rows="1" placeholder="Napište nám..."></textarea>
+                <button type="submit" class="btn btn-primary btn-sm px-3"><i class="bi bi-send"></i><span class="visually-hidden">Odeslat</span></button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <hr class="my-4 opacity-10">
+      <p class="text-gray small text-center mb-0">© 2026 Runiq</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

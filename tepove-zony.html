@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Vypočítejte si tepové zóny pro běh zdarma pomocí Karvonenovy metody. Zjistěte ideální intenzitu tréninku pro spalování tuků, vytrvalost i výkon.">
+  <title>Kalkulačka tepových zón zdarma | Runiq</title>
+  <link rel="icon" type="image/png" href="img/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..900&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body class="theme-red">
+  <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 btn btn-primary" href="#obsah">Přeskočit na obsah</a>
+  <nav class="navbar navbar-expand-lg rq-navbar sticky-top" aria-label="Hlavní navigace">
+    <div class="container-fluid container-rq px-3 px-sm-4 px-lg-5">
+      <a class="rq-logo" href="index.html" aria-label="Runiq – úvod">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.1 7.9 12.5 10"/><path d="M17.4 10.1 16 12"/><path d="M2 16a2 2 0 0 0 2 2h13c2.8 0 5-2.2 5-5a2 2 0 0 0-2-2c-.8 0-1.6-.2-2.2-.7l-6.2-4.2c-.4-.3-.9-.2-1.3.1 0 0-.6.8-1.2 1.1a3.5 3.5 0 0 1-4.2.1C4.4 7 3.7 6.3 3.7 6.3A.92.92 0 0 0 2 7Z"/><path d="M2 11c0 1.7 1.3 3 3 3h7"/></svg>
+        <span>Runiq</span>
+      </a>
+      <div class="d-flex align-items-center gap-1 order-lg-last ms-auto ms-lg-3">
+        <button class="navbar-toggler btn-icon" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Přepnout menu">
+          <i class="bi bi-list fs-2"></i>
+        </button>
+      </div>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-lg-auto gap-lg-2">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="tepove-zony.html"><i class="bi bi-heart-pulse"></i>Tepové zóny</a></li>
+          <li class="nav-item"><a class="nav-link" href="vybaveni.html"><i class="bi bi-bag"></i>Vybavení</a></li>
+          <li class="nav-item"><a class="nav-link" href="zavody.html"><i class="bi bi-trophy"></i>Závody</a></li>
+          <li class="nav-item"><a class="nav-link" href="o-nas.html"><i class="bi bi-people"></i>O nás</a></li>
+          <li class="nav-item"><a class="nav-link" href="kontakt.html"><i class="bi bi-envelope"></i>Kontakt</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="obsah">
+    <div class="container-fluid container-rq px-3 px-sm-4 px-lg-5 rq-breadcrumb">
+      <nav aria-label="Drobečková navigace">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html"><i class="bi bi-house me-1"></i>Úvod</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Tepové zóny</li>
+        </ol>
+      </nav>
+    </div>
+
+    <header class="page-head container-fluid container-rq px-3 px-sm-4 px-lg-5">
+      <h1 class="page-title">Vypočítejte si své<br><span class="text-blue">tepové zóny</span></h1>
+      <p class="page-lead">Zadejte věk a klidový tep. Kalkulačka tepových zón spočítá vaše tréninkové zóny podle Karvonenovy metody – ideální intenzita pro spalování tuků, vytrvalost i rychlost.</p>
+    </header>
+
+    <section class="container-fluid container-rq px-3 px-sm-4 px-lg-5 pb-5">
+      <ul class="nav nav-pills rq-tabs mb-5" id="hrTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="tab-calc" data-bs-toggle="tab" data-bs-target="#pane-calc" type="button" role="tab" aria-controls="pane-calc" aria-selected="true"><i class="bi bi-calculator"></i>Kalkulačka</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="tab-about" data-bs-toggle="tab" data-bs-target="#pane-about" type="button" role="tab" aria-controls="pane-about" aria-selected="false"><i class="bi bi-info-circle"></i>Co jsou tepové zóny</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="tab-train" data-bs-toggle="tab" data-bs-target="#pane-train" type="button" role="tab" aria-controls="pane-train" aria-selected="false"><i class="bi bi-calendar-week"></i>Jak trénovat</button>
+        </li>
+      </ul>
+
+      <div class="tab-content">
+        <!-- TAB 1: Calculator -->
+        <div class="tab-pane fade show active" id="pane-calc" role="tabpanel" aria-labelledby="tab-calc" tabindex="0">
+          <div class="rq-card rq-card-lg p-4 p-md-5 mx-auto" style="max-width:36rem">
+            <h2 class="text-center fs-3 fw-black mb-5">Kalkulačka tepových zón</h2>
+            <form id="calcForm" novalidate>
+              <div class="form-check form-switch form-switch-lg d-flex justify-content-center align-items-center mb-4 ps-0">
+                <input class="form-check-input m-0" type="checkbox" role="switch" id="maxToggle">
+                <label class="form-check-label" for="maxToggle">Znám svůj maximální tep</label>
+              </div>
+              <div class="row g-3 g-md-4 mb-4">
+                <div class="col-6">
+                  <label for="ageInput" class="calc-label mb-2 ms-1" id="ageLabel">Věk</label>
+                  <input type="number" inputmode="numeric" class="form-control calc-input" id="ageInput" value="25" min="10" max="100" required>
+                </div>
+                <div class="col-6">
+                  <div class="d-flex align-items-center gap-2 mb-2 ms-1">
+                    <label for="restInput" class="calc-label">Klidový tep</label>
+                    <button type="button" class="btn p-0 border-0 text-blue lh-1" data-bs-toggle="modal" data-bs-target="#restHrModal" aria-label="Co je klidový tep?"><i class="bi bi-info-circle"></i></button>
+                  </div>
+                  <input type="number" inputmode="numeric" class="form-control calc-input" id="restInput" value="60" min="30" max="120" required>
+                </div>
+              </div>
+              <div id="calcError" class="alert alert-danger d-none py-2 small" role="alert"></div>
+              <button type="submit" class="btn btn-primary btn-lg w-100 py-3 mb-4 fs-5"><i class="bi bi-calculator me-2"></i>Vypočítat zóny</button>
+              <div class="d-flex gap-3 align-items-center p-3 rounded-4 bg-body-tertiary border">
+                <i class="bi bi-info-circle text-blue fs-5"></i>
+                <p class="text-gray small mb-0">Výpočet je orientační a vychází z Karvonenova vzorce.</p>
+              </div>
+            </form>
+          </div>
+
+          <div id="zonesResult" class="pt-5 mt-4 d-none" style="scroll-margin-top:5rem">
+            <div class="text-center mb-5">
+              <h2 class="section-title mb-3">Vaše tepové zóny pro běh</h2>
+              <p class="text-gray mb-0" id="zonesSummary">Výpočet tepových zón pro běhání.</p>
+            </div>
+            <div class="row g-4 row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-5" id="zonesGrid"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: What are HR zones -->
+        <div class="tab-pane fade" id="pane-about" role="tabpanel" aria-labelledby="tab-about" tabindex="0">
+          <div class="row g-4 align-items-stretch">
+            <div class="col-lg-6">
+              <div class="rq-card p-4 p-lg-5 h-100">
+                <div class="icon-box mb-4"><i class="bi bi-heart-pulse"></i></div>
+                <h2 class="fs-3 fw-bold mb-3">Co jsou tepové zóny?</h2>
+                <p class="text-gray">Tepové zóny rozdělují rozsah mezi vaším klidovým a maximálním tepem do pěti pásem. Každé pásmo odpovídá jiné intenzitě a trénuje jiný energetický systém – od spalování tuků až po maximální rychlost.</p>
+                <p class="text-gray">Naše kalkulačka používá <strong class="text-body">Karvonenovu metodu</strong>. Na rozdíl od prostého procenta z maximálního tepu počítá s tepovou rezervou (rozdíl maximálního a klidového tepu), takže výsledky lépe odpovídají vaší kondici.</p>
+                <div class="p-3 rounded-4 bg-body-tertiary border mt-4">
+                  <p class="calc-label mb-2">Vzorec</p>
+                  <p class="mb-1 font-monospace small">Max. tep = 208 − 0,7 × věk</p>
+                  <p class="mb-0 font-monospace small">Cílový tep = (Max. tep − klidový tep) × % + klidový tep</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="rq-card p-4 p-lg-5 h-100">
+                <h2 class="fs-3 fw-bold mb-4">Přehled pěti zón</h2>
+                <div class="table-responsive">
+                  <table class="table align-middle mb-0">
+                    <thead><tr><th scope="col">Zóna</th><th scope="col">Intenzita</th><th scope="col">% rezervy</th></tr></thead>
+                    <tbody>
+                      <tr><td><span class="badge rounded-pill" style="background:#118844">Z1</span></td><td>Velmi lehké</td><td>40–50 %</td></tr>
+                      <tr><td><span class="badge rounded-pill" style="background:#0060e6">Z2</span></td><td>Vytrvalost</td><td>51–65 %</td></tr>
+                      <tr><td><span class="badge rounded-pill" style="background:#f59e0b">Z3</span></td><td>Aerobní</td><td>66–80 %</td></tr>
+                      <tr><td><span class="badge rounded-pill" style="background:#f97316">Z4</span></td><td>Anaerobní</td><td>81–90 %</td></tr>
+                      <tr><td><span class="badge rounded-pill" style="background:#ef4444">Z5</span></td><td>Maximální</td><td>90–100 %</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: How to train -->
+        <div class="tab-pane fade" id="pane-train" role="tabpanel" aria-labelledby="tab-train" tabindex="0">
+          <div class="row g-4">
+            <div class="col-lg-5">
+              <div class="rq-card p-4 p-lg-5 h-100">
+                <div class="icon-box mb-4"><i class="bi bi-pie-chart"></i></div>
+                <h2 class="fs-3 fw-bold mb-3">Pravidlo 80/20</h2>
+                <p class="text-gray">Většina vytrvalců běhá zhruba 80 % tréninku v nízké intenzitě (zóna 1–2) a jen 20 % v rychlých úsecích (zóna 4–5). Pomalé běhy budují aerobní základ, rychlé zlepšují rychlost.</p>
+                <p class="calc-label mt-4 mb-2">Nízká intenzita</p>
+                <div class="progress mb-3" role="progressbar" aria-label="Nízká intenzita 80 %" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" style="height:0.75rem">
+                  <div class="progress-bar" style="width:80%;background:#0060e6"></div>
+                </div>
+                <p class="calc-label mb-2">Vysoká intenzita</p>
+                <div class="progress" role="progressbar" aria-label="Vysoká intenzita 20 %" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100" style="height:0.75rem">
+                  <div class="progress-bar bg-danger" style="width:20%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-7">
+              <div class="rq-card p-4 p-lg-5 h-100">
+                <h2 class="fs-3 fw-bold mb-4">Ukázkový týden pro začátečníka</h2>
+                <ul class="list-group list-group-flush">
+                  <li class="list-group-item bg-transparent d-flex justify-content-between align-items-center px-0"><span><strong>Pondělí</strong> – odpočinek</span><span class="badge text-bg-secondary rounded-pill">volno</span></li>
+                  <li class="list-group-item bg-transparent d-flex justify-content-between align-items-center px-0"><span><strong>Úterý</strong> – 30 min klidný běh</span><span class="badge rounded-pill" style="background:#0060e6">Z2</span></li>
+                  <li class="list-group-item bg-transparent d-flex justify-content-between align-items-center px-0"><span><strong>Středa</strong> – chůze nebo kolo</span><span class="badge rounded-pill" style="background:#118844">Z1</span></li>
+                  <li class="list-group-item bg-transparent d-flex justify-content-between align-items-center px-0"><span><strong>Čtvrtek</strong> – 6 × 1 min rychle, 2 min klus</span><span class="badge rounded-pill" style="background:#f97316">Z4</span></li>
+                  <li class="list-group-item bg-transparent d-flex justify-content-between align-items-center px-0"><span><strong>Pátek</strong> – odpočinek</span><span class="badge text-bg-secondary rounded-pill">volno</span></li>
+                  <li class="list-group-item bg-transparent d-flex justify-content-between align-items-center px-0"><span><strong>Sobota</strong> – 45–60 min dlouhý běh</span><span class="badge rounded-pill" style="background:#0060e6">Z2</span></li>
+                  <li class="list-group-item bg-transparent d-flex justify-content-between align-items-center px-0"><span><strong>Neděle</strong> – 20 min tempo běh</span><span class="badge rounded-pill" style="background:#f59e0b">Z3</span></li>
+                </ul>
+                <a href="#pane-calc" class="btn btn-outline-primary mt-4" id="backToCalc"><i class="bi bi-arrow-left me-2"></i>Zpět na kalkulačku</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="modal fade" id="restHrModal" tabindex="-1" aria-labelledby="restHrModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-4 fw-black d-flex align-items-center gap-2" id="restHrModalTitle"><i class="bi bi-heart-pulse text-blue"></i>Co je klidový tep?</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zavřít"></button>
+          </div>
+          <div class="modal-body p-4">
+            <p class="text-gray">Tepová frekvence měřená v naprostém klidu. Nejlépe ráno po probuzení.</p>
+            <h3 class="fs-6 fw-bold mb-3">Jak si ho změřit</h3>
+            <ol class="text-gray ps-3 mb-4">
+              <li class="mb-2">Hned po probuzení zůstaňte ležet a pár minut v klidu dýchejte.</li>
+              <li class="mb-2">Přiložte dva prsty na zápěstí nebo krk, případně použijte hodinky.</li>
+              <li class="mb-2">Počítejte údery 30 sekund a výsledek vynásobte dvěma.</li>
+              <li>Měřte několik dní po sobě a použijte průměr.</li>
+            </ol>
+            <div class="p-3 rounded-4 bg-body-tertiary border">
+              <p class="calc-label mb-1">Běžné hodnoty</p>
+              <p class="mb-0 small text-gray">Dospělí obvykle 60–80 tepů/min, trénovaní běžci často 40–60 tepů/min.</p>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Rozumím</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="rq-footer mt-auto">
+    <div class="container-fluid container-rq px-3 px-sm-4 px-lg-5">
+      <div class="row gy-5 align-items-center">
+        <div class="col-lg-5">
+          <a class="rq-logo mb-3" href="index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:1.5rem;height:1.5rem"><path d="M14.1 7.9 12.5 10"/><path d="M17.4 10.1 16 12"/><path d="M2 16a2 2 0 0 0 2 2h13c2.8 0 5-2.2 5-5a2 2 0 0 0-2-2c-.8 0-1.6-.2-2.2-.7l-6.2-4.2c-.4-.3-.9-.2-1.3.1 0 0-.6.8-1.2 1.1a3.5 3.5 0 0 1-4.2.1C4.4 7 3.7 6.3 3.7 6.3A.92.92 0 0 0 2 7Z"/><path d="M2 11c0 1.7 1.3 3 3 3h7"/></svg>
+            <span>Runiq</span>
+          </a>
+          <p class="text-gray small mb-0 lh-lg">V běhání se s námi neztratíte. Ukážeme vám, <br>že <span class="fw-black text-blue">začít je jednodušší, než si myslíte!</span></p>
+        </div>
+        <div class="col-lg-7">
+          <div class="d-flex flex-column flex-sm-row gap-5 justify-content-lg-end">
+            <div>
+              <h2 class="fw-bold fs-6 mb-3">Průvodce</h2>
+              <ul class="list-unstyled d-grid gap-2 mb-0">
+                <li><a class="f-link" href="tepove-zony.html">Tepové zóny</a></li>
+                <li><a class="f-link" href="vybaveni.html">Vybavení</a></li>
+                <li><a class="f-link" href="zavody.html">Závody</a></li>
+              </ul>
+            </div>
+            <div>
+              <h2 class="fw-bold fs-6 mb-3">Runiq</h2>
+              <ul class="list-unstyled d-grid gap-2 mb-0">
+                <li><a class="f-link" href="o-nas.html">O nás</a></li>
+                <li><a class="f-link" href="kontakt.html">Kontakt</a></li>
+              </ul>
+            </div>
+            <form class="footer-msg" id="footerMsgForm">
+              <label for="footerMsg" class="fw-bold mb-2 ps-1 d-block">Máte dotaz?</label>
+              <div class="d-flex gap-2">
+                <textarea id="footerMsg" class="form-control" rows="1" placeholder="Napište nám..."></textarea>
+                <button type="submit" class="btn btn-primary btn-sm px-3"><i class="bi bi-send"></i><span class="visually-hidden">Odeslat</span></button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <hr class="my-4 opacity-10">
+      <p class="text-gray small text-center mb-0">© 2026 Runiq</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/zones.js"></script>
+</body>
+</html>

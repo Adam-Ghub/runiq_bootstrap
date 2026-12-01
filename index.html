@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Průvodce světem běhání. Kalkulačka tepových zón online, výběr běžeckých bot, přehled závodů a tipy jak začít běhat.">
+  <title>Runiq – Průvodce světem běhání | Tepové zóny, Vybavení, Závody</title>
+  <link rel="icon" type="image/png" href="img/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..900&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="preload" as="image" href="img/hero/Carousel_3_mobile.webp" media="(max-width: 768px)">
+  <link rel="preload" as="image" href="img/hero/Carousel_3.webp" media="(min-width: 769px)">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 btn btn-primary" href="#obsah">Přeskočit na obsah</a>
+  <nav class="navbar navbar-expand-lg rq-navbar sticky-top" aria-label="Hlavní navigace">
+    <div class="container-fluid container-rq px-3 px-sm-4 px-lg-5">
+      <a class="rq-logo" href="index.html" aria-label="Runiq – úvod">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.1 7.9 12.5 10"/><path d="M17.4 10.1 16 12"/><path d="M2 16a2 2 0 0 0 2 2h13c2.8 0 5-2.2 5-5a2 2 0 0 0-2-2c-.8 0-1.6-.2-2.2-.7l-6.2-4.2c-.4-.3-.9-.2-1.3.1 0 0-.6.8-1.2 1.1a3.5 3.5 0 0 1-4.2.1C4.4 7 3.7 6.3 3.7 6.3A.92.92 0 0 0 2 7Z"/><path d="M2 11c0 1.7 1.3 3 3 3h7"/></svg>
+        <span>Runiq</span>
+      </a>
+      <div class="d-flex align-items-center gap-1 order-lg-last ms-auto ms-lg-3">
+        <button class="navbar-toggler btn-icon" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Přepnout menu">
+          <i class="bi bi-list fs-2"></i>
+        </button>
+      </div>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-lg-auto gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="tepove-zony.html"><i class="bi bi-heart-pulse"></i>Tepové zóny</a></li>
+          <li class="nav-item"><a class="nav-link" href="vybaveni.html"><i class="bi bi-bag"></i>Vybavení</a></li>
+          <li class="nav-item"><a class="nav-link" href="zavody.html"><i class="bi bi-trophy"></i>Závody</a></li>
+          <li class="nav-item"><a class="nav-link" href="o-nas.html"><i class="bi bi-people"></i>O nás</a></li>
+          <li class="nav-item"><a class="nav-link" href="kontakt.html"><i class="bi bi-envelope"></i>Kontakt</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="obsah">
+    <!-- Carousel right under logo + menu -->
+    <section id="heroCarousel" class="carousel slide carousel-fade hero-carousel" data-bs-ride="carousel" data-bs-interval="6000" aria-label="Úvodní karusel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Přejít na slide 1"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Přejít na slide 2"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Přejít na slide 3"></button>
+      </div>
+      <div class="carousel-inner">
+        <div class="carousel-item active theme-red">
+          <picture>
+            <source media="(max-width: 768px)" srcset="img/hero/Carousel_3_mobile.webp" type="image/webp">
+            <img src="img/hero/Carousel_3.webp" class="hero-img" alt="Běžec trénující v přírodě – kalkulačka tepových zón" fetchpriority="high">
+          </picture>
+          <div class="hero-content">
+            <div class="hero-box">
+              <h1>Trénujte ve správné<br><span class="text-blue">intenzitě</span></h1>
+              <p>Vypočítejte si tepové zóny pomocí Karvonenovy metody. Spalujte tuky v zóně 2, budujte kondici a vyhněte se přetrénování – online a zdarma.</p>
+              <a href="tepove-zony.html" class="btn btn-primary btn-pill btn-lg px-5 mt-4"><i class="bi bi-heart-pulse me-2"></i>Vypočítat tepové zóny</a>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item theme-orange">
+          <picture>
+            <source media="(max-width: 768px)" srcset="img/hero/Carousel_2_mobile.webp" type="image/webp">
+            <img src="img/hero/Carousel_2.webp" class="hero-img" alt="Výběr běžeckých bot – kvíz na míru" loading="lazy">
+          </picture>
+          <div class="hero-content">
+            <div class="hero-box">
+              <h2>Boty přesně pro<br><span class="text-blue">váš běh</span></h2>
+              <p>Nevíte, jaké boty na běh vybrat? Odpovězte na 3 otázky a náš kvíz vám doporučí ideální běžecké boty – pro silnici, trail i závodní tratě.</p>
+              <a href="vybaveni.html" class="btn btn-primary btn-pill btn-lg px-5 mt-4"><i class="bi bi-bag me-2"></i>Vybrat boty</a>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item theme-yellow">
+          <img src="img/hero/Carousel_1.webp" class="hero-img" alt="Běžci na silničním závodě" loading="lazy">
+          <div class="hero-content">
+            <div class="hero-box">
+              <h2>Najděte svůj další<br><span class="text-blue">závod</span></h2>
+              <p>Přehled více než 50 běžeckých závodů po celém Česku – od pětikilometrových městských běhů po horské ultratraily. Hledejte, řaďte a plánujte sezónu.</p>
+              <a href="zavody.html" class="btn btn-primary btn-pill btn-lg px-5 mt-4"><i class="bi bi-trophy me-2"></i>Zobrazit závody</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="hero-arrow" aria-hidden="true"><i class="bi bi-chevron-left"></i></span>
+        <span class="visually-hidden">Předchozí slide</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="hero-arrow" aria-hidden="true"><i class="bi bi-chevron-right"></i></span>
+        <span class="visually-hidden">Následující slide</span>
+      </button>
+    </section>
+
+    <!-- Features -->
+    <section class="section">
+      <div class="container-fluid container-rq px-3 px-sm-4 px-lg-5">
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="rq-card hover p-4 p-lg-5 h-100 d-flex flex-column theme-red">
+              <div class="icon-box mb-4"><i class="bi bi-heart"></i></div>
+              <h2 class="fs-4 fw-bold mb-3">Tepové zóny</h2>
+              <p class="text-gray flex-grow-1 mb-4">Vypočítáme vám tepové zóny pro lepší efektivitu tréninků a správné řízení vaší intenzity.</p>
+              <a href="tepove-zony.html" class="link-arrow">Jak na výpočet <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="rq-card hover p-4 p-lg-5 h-100 d-flex flex-column theme-orange">
+              <div class="icon-box mb-4"><i class="bi bi-bag"></i></div>
+              <h2 class="fs-4 fw-bold mb-3">Vybavení na běh</h2>
+              <p class="text-gray flex-grow-1 mb-4">Doporučíme běžecké boty pro každý povrch. Správné tlumení chrání klouby a předchází zraněním.</p>
+              <a href="vybaveni.html" class="link-arrow">Vybrat boty <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="rq-card hover p-4 p-lg-5 h-100 d-flex flex-column theme-yellow">
+              <div class="icon-box mb-4"><i class="bi bi-trophy"></i></div>
+              <h2 class="fs-4 fw-bold mb-3">Běžecké závody</h2>
+              <p class="text-gray flex-grow-1 mb-4">Přehled závodů v Česku na jednom místě. Vyberte si distanci, typ trati i termín a naplánujte si sezónu.</p>
+              <a href="zavody.html" class="link-arrow">Prohlédnout závody <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="section bg-surface">
+      <div class="container-fluid container-rq px-3 px-sm-4 px-lg-5">
+        <div class="text-center mb-5">
+          <h2 class="section-title mb-3">Proč se vyplatí vyběhnout?</h2>
+          <p class="text-gray mb-0">Vědecky podložená fakta, která mění pohled na běhání.</p>
+        </div>
+        <div class="row g-4 text-center">
+          <div class="col-6 col-lg-3">
+            <div class="icon-box lg mb-3"><i class="bi bi-person-hearts"></i></div>
+            <div class="stat-value mb-3">+3 roky</div>
+            <h3 class="fs-5 fw-bold mb-2">Dlouhověkost v každém kroku</h3>
+            <p class="small text-gray mx-auto" style="max-width:15rem">Pravidelný pohyb prodlužuje očekávanou délku života.</p>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="icon-box lg mb-3"><i class="bi bi-heart-pulse"></i></div>
+            <div class="stat-value mb-3">-30 %</div>
+            <h3 class="fs-5 fw-bold mb-2">Srdce jako zvon</h3>
+            <p class="small text-gray mx-auto" style="max-width:15rem">Výrazné snížení rizika kardiovaskulárních onemocnění.</p>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="icon-box lg mb-3"><i class="bi bi-moon-stars"></i></div>
+            <div class="stat-value mb-3">+15 %</div>
+            <h3 class="fs-5 fw-bold mb-2">Kvalitnější spánek</h3>
+            <p class="small text-gray mx-auto" style="max-width:15rem">Rychlejší usínání a více času v hluboké, regenerační fázi spánku.</p>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="icon-box lg mb-3"><i class="bi bi-fire"></i></div>
+            <div class="stat-value mb-3">400-900 kcal</div>
+            <h3 class="fs-5 fw-bold mb-2">Efektivní spalování kalorií</h3>
+            <p class="small text-gray mx-auto" style="max-width:15rem">Jeden z nejlepších způsobů spalování kalorií.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Buttons & links in different styles -->
+    <section class="section">
+      <div class="container-fluid container-rq px-3 px-sm-4 px-lg-5">
+        <div class="rq-card p-4 p-lg-5 text-center">
+          <h2 class="section-title mb-3">Připraveni vyběhnout?</h2>
+          <p class="text-gray mx-auto mb-4" style="max-width:40rem">Začněte tím, co vám dává smysl – spočítejte si zóny, vyberte boty, nebo si rovnou najděte první závod.</p>
+          <div class="d-flex flex-wrap justify-content-center gap-3 mb-4">
+            <a href="tepove-zony.html" class="btn btn-primary btn-lg theme-red"><i class="bi bi-calculator me-2"></i>Spočítat zóny</a>
+            <a href="vybaveni.html" class="btn btn-primary btn-lg theme-orange"><i class="bi bi-bag-check me-2"></i>Kvíz na boty</a>
+            <a href="zavody.html" class="btn btn-primary btn-lg theme-yellow"><i class="bi bi-flag me-2"></i>Najít závod</a>
+            <a href="kontakt.html" class="btn btn-primary btn-lg btn-pill theme-purple"><i class="bi bi-chat-dots me-2"></i>Napsat nám</a>
+          </div>
+          <div class="d-flex flex-wrap justify-content-center align-items-center gap-3">
+            <a href="o-nas.html" class="btn btn-link theme-green"><i class="bi bi-info-circle me-1"></i>Více o projektu</a>
+            <a href="#faq" class="btn btn-sm btn-outline-secondary"><i class="bi bi-question-circle me-1"></i>Časté dotazy</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section pt-0" id="faq">
+      <div class="container-fluid container-rq px-3 px-sm-4 px-lg-5">
+        <div class="text-center mb-5">
+          <h2 class="section-title mb-3">Často kladené otázky</h2>
+          <p class="text-gray mx-auto mb-0" style="max-width:42rem">Vše, co potřebujete vědět o tréninku, tepových zónách a správném vybavení na běh.</p>
+        </div>
+        <div class="accordion rq-accordion mx-auto" id="faqAcc" style="max-width:48rem">
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="false" aria-controls="faq1">Co dělat, když mě při běhu začne píchat v boku?</button></h3>
+            <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body">Píchání v boku je nejčastěji signál, že dýcháte příliš mělce nebo běžíte příliš rychle. Okamžitou pomocí je zpomalit do chůze, hluboce dýchat do břicha. Jakmile se váš dech uklidní, bolest obvykle rychle zmizí.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">Proč všichni mluví o „Zóně 2" a musím v ní běhat i já?</button></h3>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body">Zóna 2 je tempo, při kterém vaše tělo učíte efektivně pracovat s kyslíkem a spalovat tuky. Přestože se výsledky dostaví až po několika týdnech, je to nejlepší cesta k budování vytrvalosti bez zbytečného vyčerpání.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">Jaká je ideální strava před během?</button></h3>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body">Před během volte lehce stravitelné sacharidy, jako je banán, ovesná kaše nebo pečivo s marmeládou. Ideální je jíst zhruba 1,5 až 2 hodiny před vyběhnutím, aby vaše tělo mělo dostatek energie, ale žaludek nebyl plný. Správné načasování jídla je individuální.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">Jak začít běhat a nevzdat to po prvním běhu?</button></h3>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body">Nejdůležitější je vědět, že ze začátku je naprosto v pořádku přecházet do chůze. Právě střídání běhu a chůze je nejlepší způsob, jak si tělo postupně zvykne na zátěž, až se postupem času přirozeně propracujete k plynulému běhu. Klíčem je trpělivost a radost z každého pohybu.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">Jaké vybavení potřebuji do začátku?</button></h3>
+            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAcc"><div class="accordion-body">Základem jsou kvalitní běžecké boty, které ochrání vaše klouby, a sportovní oblečení, které odvádí pot. Pro efektivní trénink jsou pak skvělým pomocníkem hodinky s měřením tepu, díky kterým si snadno pohlídáte správnou intenzitu a své pokroky.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rq-footer mt-auto">
+    <div class="container-fluid container-rq px-3 px-sm-4 px-lg-5">
+      <div class="row gy-5 align-items-center">
+        <div class="col-lg-5">
+          <a class="rq-logo mb-3" href="index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:1.5rem;height:1.5rem"><path d="M14.1 7.9 12.5 10"/><path d="M17.4 10.1 16 12"/><path d="M2 16a2 2 0 0 0 2 2h13c2.8 0 5-2.2 5-5a2 2 0 0 0-2-2c-.8 0-1.6-.2-2.2-.7l-6.2-4.2c-.4-.3-.9-.2-1.3.1 0 0-.6.8-1.2 1.1a3.5 3.5 0 0 1-4.2.1C4.4 7 3.7 6.3 3.7 6.3A.92.92 0 0 0 2 7Z"/><path d="M2 11c0 1.7 1.3 3 3 3h7"/></svg>
+            <span>Runiq</span>
+          </a>
+          <p class="text-gray small mb-0 lh-lg">V běhání se s námi neztratíte. Ukážeme vám, <br>že <span class="fw-black text-blue">začít je jednodušší, než si myslíte!</span></p>
+        </div>
+        <div class="col-lg-7">
+          <div class="d-flex flex-column flex-sm-row gap-5 justify-content-lg-end">
+            <div>
+              <h2 class="fw-bold fs-6 mb-3">Průvodce</h2>
+              <ul class="list-unstyled d-grid gap-2 mb-0">
+                <li><a class="f-link" href="tepove-zony.html">Tepové zóny</a></li>
+                <li><a class="f-link" href="vybaveni.html">Vybavení</a></li>
+                <li><a class="f-link" href="zavody.html">Závody</a></li>
+              </ul>
+            </div>
+            <div>
+              <h2 class="fw-bold fs-6 mb-3">Runiq</h2>
+              <ul class="list-unstyled d-grid gap-2 mb-0">
+                <li><a class="f-link" href="o-nas.html">O nás</a></li>
+                <li><a class="f-link" href="kontakt.html">Kontakt</a></li>
+              </ul>
+            </div>
+            <form class="footer-msg" id="footerMsgForm">
+              <label for="footerMsg" class="fw-bold mb-2 ps-1 d-block">Máte dotaz?</label>
+              <div class="d-flex gap-2">
+                <textarea id="footerMsg" class="form-control" rows="1" placeholder="Napište nám..."></textarea>
+                <button type="submit" class="btn btn-primary btn-sm px-3"><i class="bi bi-send"></i><span class="visually-hidden">Odeslat</span></button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <hr class="my-4 opacity-10">
+      <p class="text-gray small text-center mb-0">© 2026 Runiq</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
