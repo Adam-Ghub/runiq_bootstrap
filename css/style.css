@@ -149,7 +149,12 @@ main { flex: 1 0 auto; }
   display: flex; align-items: center; justify-content: center;
   padding: 0 5rem;
 }
-@media (max-width: 575.98px) { .hero-content { padding: 0 3.25rem; } }
+@media (max-width: 575.98px) {
+  /* Phones: arrows are hidden (swipe + indicators still switch slides), so the box can use the full width. */
+  .hero-content { padding: 0 1rem 3.5rem; }
+  .hero-carousel .carousel-control-prev, .hero-carousel .carousel-control-next { display: none; }
+  .hero-box .btn { display: flex; width: 100%; justify-content: center; align-items: center; padding-inline: 1rem !important; font-size: 1rem; } /* overrides px-5 on the link */
+}
 .hero-box {
   max-width: 42rem; width: 100%;
   padding: 2rem; border-radius: 1.5rem; text-align: center;
@@ -299,6 +304,7 @@ main { flex: 1 0 auto; }
 .rq-accordion .accordion-body { color: var(--rq-gray); padding: 0 1.5rem 1.5rem; line-height: 1.7; }
 
 /* ---------- DataTables ---------- */
+.rq-table-card { scroll-margin-top: 5rem; } /* clears the sticky navbar when scrolled to on page change */
 .rq-table-card .dt-container { color: var(--rq-text); }
 table.dataTable thead th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--rq-gray); white-space: nowrap; }
 table.dataTable > tbody > tr > td { vertical-align: middle; }
@@ -328,7 +334,7 @@ table.dataTable > tbody > tr > td { vertical-align: middle; }
   .dt-container .page-link { min-width: 2.25rem; height: 2.25rem; padding: 0 0.6rem; }
 }
 .dt-container .active > .page-link, .dt-container .active > .page-link:hover { background: var(--rq-accent); border-color: var(--rq-accent) !important; color: #fff; }
-.type-badge { font-weight: 700; font-size: 0.72rem; padding: 0.4em 0.75em; border-radius: 50rem; }
+.type-badge { display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.72rem; padding: 0.4em 0.75em; border-radius: 50rem; }
 
 /* ---------- Modal ---------- */
 .modal-content { background: var(--rq-surface); border-radius: 1.5rem; border: 1px solid var(--rq-border); }

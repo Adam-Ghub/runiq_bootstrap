@@ -1,64 +1,5 @@
 // Races table (DataTables + Bootstrap 5). Dates are approximate (illustrative 2027 season).
-// Columns: name, city, region, ISO date, distance in km, type.
-
-const RACES = [
-  ['Pražský maraton', 'Praha', 'Praha', '2027-05-02', 42.195, 'Silnice'],
-  ['Pražský půlmaraton', 'Praha', 'Praha', '2027-04-03', 21.1, 'Silnice'],
-  ['Grand Prix Praha 10 km', 'Praha', 'Praha', '2027-09-04', 10, 'Silnice'],
-  ['Běchovice–Praha', 'Praha', 'Praha', '2027-09-26', 10, 'Silnice'],
-  ['Velká Kunratická', 'Praha', 'Praha', '2027-11-14', 3.5, 'Cross'],
-  ['Night Run Praha', 'Praha', 'Praha', '2027-08-21', 5, 'Silnice'],
-  ['Běh pro Paraple', 'Praha', 'Praha', '2027-06-12', 5, 'Silnice'],
-  ['Olomoucký půlmaraton', 'Olomouc', 'Olomoucký', '2027-06-19', 21.1, 'Silnice'],
-  ['Českobudějovický půlmaraton', 'České Budějovice', 'Jihočeský', '2027-05-29', 21.1, 'Silnice'],
-  ['Karlovarský půlmaraton', 'Karlovy Vary', 'Karlovarský', '2027-05-15', 21.1, 'Silnice'],
-  ['Ústecký půlmaraton', 'Ústí nad Labem', 'Ústecký', '2027-09-11', 21.1, 'Silnice'],
-  ['Liberec Nature Run', 'Liberec', 'Liberecký', '2027-06-05', 18, 'Trail'],
-  ['Pardubický vinařský půlmaraton', 'Pardubice', 'Pardubický', '2027-09-18', 21.1, 'Silnice'],
-  ['Ostravský maraton', 'Ostrava', 'Moravskoslezský', '2027-09-25', 42.195, 'Silnice'],
-  ['Night Run Ostrava', 'Ostrava', 'Moravskoslezský', '2027-07-17', 5, 'Silnice'],
-  ['Brněnský půlmaraton', 'Brno', 'Jihomoravský', '2027-04-24', 21.1, 'Silnice'],
-  ['Night Run Brno', 'Brno', 'Jihomoravský', '2027-08-28', 5, 'Silnice'],
-  ['Běh kolem Brněnské přehrady', 'Brno', 'Jihomoravský', '2027-10-09', 12, 'Trail'],
-  ['Plzeňský půlmaraton', 'Plzeň', 'Plzeňský', '2027-10-16', 21.1, 'Silnice'],
-  ['Hradecký půlmaraton', 'Hradec Králové', 'Královéhradecký', '2027-05-08', 21.1, 'Silnice'],
-  ['Jihlavský městský běh', 'Jihlava', 'Vysočina', '2027-06-26', 10, 'Silnice'],
-  ['Zlínský půlmaraton', 'Zlín', 'Zlínský', '2027-05-22', 21.1, 'Silnice'],
-  ['Mladoboleslavský maraton', 'Mladá Boleslav', 'Středočeský', '2027-10-02', 42.195, 'Silnice'],
-  ['Kladenský běh deseti', 'Kladno', 'Středočeský', '2027-04-17', 10, 'Silnice'],
-  ['Beskydská sedmička', 'Frýdlant nad Ostravicí', 'Moravskoslezský', '2027-09-03', 90, 'Ultra'],
-  ['Lysá hora Sky Run', 'Ostravice', 'Moravskoslezský', '2027-07-10', 24, 'Trail'],
-  ['Ještěd Sky Run', 'Liberec', 'Liberecký', '2027-08-14', 16, 'Trail'],
-  ['Krkonošský horský maraton', 'Špindlerův Mlýn', 'Královéhradecký', '2027-08-07', 42.195, 'Trail'],
-  ['Šumavský trail', 'Železná Ruda', 'Plzeňský', '2027-07-24', 35, 'Trail'],
-  ['Jizerský ultratrail', 'Bedřichov', 'Liberecký', '2027-06-19', 70, 'Ultra'],
-  ['Moravskoslezský ultratrail', 'Frenštát pod Radhoštěm', 'Moravskoslezský', '2027-10-23', 110, 'Ultra'],
-  ['Pálavský vinařský trail', 'Mikulov', 'Jihomoravský', '2027-09-11', 28, 'Trail'],
-  ['Rychlebský horský běh', 'Javorník', 'Olomoucký', '2027-08-21', 21, 'Trail'],
-  ['Orlický trail', 'Deštné v Orlických horách', 'Královéhradecký', '2027-07-03', 30, 'Trail'],
-  ['Brdský půlmaraton', 'Příbram', 'Středočeský', '2027-10-30', 21.1, 'Trail'],
-  ['Český ráj trail', 'Turnov', 'Liberecký', '2027-05-01', 25, 'Trail'],
-  ['Adršpašský běh skalami', 'Adršpach', 'Královéhradecký', '2027-09-04', 15, 'Trail'],
-  ['Podyjí trail', 'Znojmo', 'Jihomoravský', '2027-04-10', 32, 'Trail'],
-  ['Vltava Run', 'Vyšší Brod – Praha', 'Jihočeský', '2027-06-04', 360, 'Štafeta'],
-  ['Labská štafeta', 'Hradec Králové – Ústí', 'Královéhradecký', '2027-09-17', 250, 'Štafeta'],
-  ['Wings for Life World Run', 'Celá ČR', 'Celá ČR', '2027-05-09', 15, 'Silnice'],
-  ['Spartan Race Litovel', 'Litovel', 'Olomoucký', '2027-06-12', 10, 'Překážkový'],
-  ['Gladiator Race Praha', 'Praha', 'Praha', '2027-05-15', 8, 'Překážkový'],
-  ['Army Run Vyškov', 'Vyškov', 'Jihomoravský', '2027-08-28', 12, 'Překážkový'],
-  ['Silvestrovský běh Olomouc', 'Olomouc', 'Olomoucký', '2027-12-31', 5, 'Silnice'],
-  ['Mikulášský cross Pardubice', 'Pardubice', 'Pardubický', '2027-12-05', 4, 'Cross'],
-  ['Jarní cross Hradec', 'Hradec Králové', 'Královéhradecký', '2027-03-20', 6, 'Cross'],
-  ['Velikonoční běh Tábor', 'Tábor', 'Jihočeský', '2027-03-28', 10, 'Silnice'],
-  ['Třeboňský rybniční běh', 'Třeboň', 'Jihočeský', '2027-07-31', 15, 'Silnice'],
-  ['Českokrumlovský běh', 'Český Krumlov', 'Jihočeský', '2027-08-14', 10, 'Silnice'],
-  ['Teplický lázeňský běh', 'Teplice', 'Ústecký', '2027-06-05', 10, 'Silnice'],
-  ['Chebský půlmaraton', 'Cheb', 'Karlovarský', '2027-09-04', 21.1, 'Silnice'],
-  ['Vysočina trail', 'Nové Město na Moravě', 'Vysočina', '2027-08-21', 22, 'Trail'],
-  ['Telčský noční běh', 'Telč', 'Vysočina', '2027-07-17', 7, 'Silnice'],
-  ['Hostýnský horský běh', 'Bystřice pod Hostýnem', 'Zlínský', '2027-10-09', 13, 'Trail'],
-  ['Opavský podzimní běh', 'Opava', 'Moravskoslezský', '2027-10-16', 10, 'Silnice'],
-];
+// Data: data/races.json – objects { name, city, region, date (ISO), km, type }; needs an HTTP server (fetch).
 
 const TYPE_STYLE = {
   Silnice: 'bg-road', Trail: 'text-bg-success', Ultra: 'text-bg-danger',
@@ -83,60 +24,49 @@ function shoeTip(type) {
   return { id: 'asics_cumulus_25', name: 'Asics Gel-Cumulus 25' };
 }
 
-console.assert(RACES.length >= 50, 'at least 50 races');
-
 $(function () {
-  const pagerNav = document.createElement('nav');
-  pagerNav.className = 'dt-paging';
-  pagerNav.setAttribute('aria-label', 'Stránkování tabulky');
-  pagerNav.innerHTML = '<ul class="pagination" id="racesPager"></ul>';
-  const pager = pagerNav.querySelector('ul');
+  fetch('data/races.json')
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(initTable)
+    .catch(() => {
+      document.getElementById('racesTable').closest('.rq-table-card').innerHTML =
+        '<p class="text-gray text-center mb-0"><i class="bi bi-exclamation-circle me-1"></i>Závody se nepodařilo načíst. Zkuste stránku obnovit.</p>';
+    });
+});
 
+function initTable(RACES) {
+  console.assert(RACES.length >= 50, 'at least 50 races');
   const table = new DataTable('#racesTable', {
     data: RACES,
     responsive: true,
     pageLength: 10,
     lengthMenu: [10, 25, 50, 100],
     order: [[3, 'asc']],
-    // Built-in paging buttons are replaced by our own 2-number pager (DataTables always adds "…").
-    layout: { bottomEnd: pagerNav },
+    // 7 buttons fit all 6 pages of 10 without "…"; phones get 5 so the bar fits 375 px.
+    pagingType: 'simple_numbers', // ‹ numbers ›, no První/Poslední
+    paging: { buttons: window.matchMedia('(max-width: 575.98px)').matches ? 5 : 7 },
     language: {
       url: 'https://cdn.datatables.net/plug-ins/2.1.8/i18n/cs.json',
+      searchPlaceholder: 'Název, město…',
+      paginate: { previous: '<i class="bi bi-chevron-left" aria-hidden="true"></i>', next: '<i class="bi bi-chevron-right" aria-hidden="true"></i>' },
+      aria: { paginate: { previous: 'Předchozí stránka', next: 'Další stránka' } },
     },
     columns: [
-      { title: 'Název', render: (d) => `<span class="fw-bold">${d}</span>`, responsivePriority: 1 },
-      { title: 'Místo' },
-      { title: 'Kraj' },
-      { title: 'Termín', render: (d, type) => (type === 'display' || type === 'filter') ? fmtDate(d) : d },
-      { title: 'Distance', className: 'text-nowrap', render: (d, type) => type === 'display' ? fmtKm(d) : d },
-      { title: 'Typ', render: (d, type) => type === 'display' ? `<span class="badge type-badge ${TYPE_STYLE[d]}">${d}</span>` : d },
+      { title: 'Název', data: 'name', render: (d) => `<span class="fw-bold">${d}</span>`, responsivePriority: 1 },
+      { title: 'Místo', data: 'city' },
+      { title: 'Kraj', data: 'region' },
+      { title: 'Termín', data: 'date', render: (d, type) => (type === 'display' || type === 'filter') ? fmtDate(d) : d },
+      { title: 'Distance', data: 'km', className: 'text-nowrap', render: (d, type) => type === 'display' ? fmtKm(d) : d },
+      { title: 'Typ', data: 'type', render: (d, type) => type === 'display' ? `<span class="badge type-badge ${TYPE_STYLE[d]}">${d}</span>` : d },
       { title: '', data: null, orderable: false, searchable: false, responsivePriority: 2, className: 'text-end',
         render: (d, t, row, meta) => `<button type="button" class="btn btn-sm btn-outline-primary text-nowrap" data-bs-toggle="modal" data-bs-target="#raceModal" data-row="${meta.row}"><i class="bi bi-eye me-1"></i>Detail</button>` },
     ],
   });
 
-  // Pager: ‹ and › plus 2 page numbers – the current page and the next one (on page 3 → 3 4, on the last page → 5 6).
-  function pageWindow(current, pages) {
-    const start = Math.max(0, Math.min(current, pages - 2));
-    return Array.from({ length: Math.min(2, pages) }, (_, i) => start + i);
-  }
-  console.assert(pageWindow(0, 6).join() === '0,1' && pageWindow(2, 6).join() === '2,3' && pageWindow(5, 6).join() === '4,5' && pageWindow(0, 1).join() === '0', 'pager window');
-
-  function renderPager() {
-    const { page, pages } = table.page.info();
-    const btn = (label, target, { active = false, disabled = false, aria } = {}) =>
-      `<li class="page-item${active ? ' active' : ''}${disabled ? ' disabled' : ''}"><button type="button" class="page-link" data-page="${target}"${disabled ? ' disabled' : ''}${active ? ' aria-current="page"' : ''} aria-label="${aria}">${label}</button></li>`;
-    pager.innerHTML = pages <= 1 ? '' :
-      btn('<i class="bi bi-chevron-left"></i>', page - 1, { disabled: page === 0, aria: 'Předchozí stránka' }) +
-      pageWindow(page, pages).map(p => btn(p + 1, p, { active: p === page, aria: `Stránka ${p + 1}` })).join('') +
-      btn('<i class="bi bi-chevron-right"></i>', page + 1, { disabled: page >= pages - 1, aria: 'Další stránka' });
-  }
-  pager.addEventListener('click', (e) => {
-    const b = e.target.closest('button[data-page]');
-    if (b && !b.disabled) table.page(Number(b.dataset.page)).draw('page');
+  // After switching pages, bring the top of the table back into view (matters with 25/50 rows).
+  table.on('page', () => {
+    document.getElementById('racesTable').closest('.rq-table-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
-  table.on('draw', renderPager);
-  renderPager();
 
   // Quick filter buttons above the table filter the "Typ" column.
   document.querySelectorAll('[data-type-filter]').forEach((btn) => {
@@ -149,7 +79,7 @@ $(function () {
   });
 
   document.getElementById('raceModal').addEventListener('show.bs.modal', (e) => {
-    const [name, city, region, date, km, type] = RACES[Number(e.relatedTarget.dataset.row)];
+    const { name, city, region, date, km, type } = RACES[Number(e.relatedTarget.dataset.row)];
     const shoe = shoeTip(type);
     document.getElementById('raceModalTitle').textContent = name;
     document.getElementById('raceModalBody').innerHTML = `
@@ -171,4 +101,4 @@ $(function () {
       </div>
       <p class="small text-gray mt-4 mb-0"><i class="bi bi-exclamation-circle me-1"></i>Termín je orientační – ověřte ho na webu pořadatele.</p>`;
   });
-});
+}

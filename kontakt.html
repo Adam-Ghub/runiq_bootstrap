@@ -1,5 +1,8 @@
 <!DOCTYPE html>
 <html lang="cs">
+
+<!-- ---------- START HEAD ---------- -->
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,7 +16,13 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
 </head>
+
+<!-- ---------- KONEC HEAD ---------- -->
+
 <body class="theme-purple">
+
+  <!-- ---------- START NAVIGACE (MENU) ---------- -->
+
   <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 btn btn-primary" href="#obsah">Přeskočit na obsah</a>
   <nav class="navbar navbar-expand-lg rq-navbar sticky-top" aria-label="Hlavní navigace">
     <div class="container-fluid container-rq px-3 px-sm-4 px-lg-5">
@@ -38,7 +47,14 @@
     </div>
   </nav>
 
+  <!-- ---------- KONEC NAVIGACE (MENU) ---------- -->
+
+  <!-- ---------- START OBSAH STRÁNKY ---------- -->
+
   <main id="obsah">
+
+    <!-- ---------- START BREADCRUMB ---------- -->
+
     <div class="container-fluid container-rq px-3 px-sm-4 px-lg-5 rq-breadcrumb">
       <nav aria-label="Drobečková navigace">
         <ol class="breadcrumb">
@@ -48,10 +64,18 @@
       </nav>
     </div>
 
+    <!-- ---------- KONEC BREADCRUMB ---------- -->
+
+    <!-- ---------- START NADPIS STRÁNKY ---------- -->
+
     <header class="page-head container-fluid container-rq px-3 px-sm-4 px-lg-5">
       <h1 class="section-title fs-1">Napište nám zprávu</h1>
       <p class="page-lead mt-3">Máte dotaz ohledně běhání, tepových zón nebo výběru běžeckých bot? Neváhejte nás kontaktovat.</p>
     </header>
+
+    <!-- ---------- KONEC NADPIS STRÁNKY ---------- -->
+
+    <!-- ---------- START KONTAKTNÍ FORMULÁŘ ---------- -->
 
     <section class="container pb-5">
       <div class="rq-card overflow-hidden mx-auto" style="max-width:72rem">
@@ -87,7 +111,90 @@
                   </div>
                 </div>
 
-                <!-- 4: message -->
+                <!-- 4: phone (input group) -->
+                <div class="col-md-6">
+                  <label for="phone" class="form-label">Telefon</label>
+                  <div class="input-group has-validation">
+                    <span class="input-group-text">+420</span>
+                    <input type="tel" class="form-control" id="phone" name="phone" placeholder="777 123 456" autocomplete="tel-national" pattern="[0-9 ]{9,11}" aria-describedby="phoneHelp">
+                    <div class="invalid-feedback">Zadejte 9místné číslo.</div>
+                  </div>
+                  <div id="phoneHelp" class="form-text">Nepovinné – zavoláme jen pokud si to přejete.</div>
+                </div>
+
+                <!-- 5: city (text) -->
+                <div class="col-md-6">
+                  <label for="city" class="form-label">Město</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+                    <input type="text" class="form-control" id="city" name="city" placeholder="Praha" autocomplete="address-level2">
+                  </div>
+                </div>
+
+                <!-- 6: topic (select) -->
+                <div class="col-md-6">
+                  <label for="topic" class="form-label">Téma dotazu <span class="text-danger">*</span></label>
+                  <select class="form-select" id="topic" name="topic" required>
+                    <option value="" selected disabled>Vyberte téma…</option>
+                    <option value="zones">Tepové zóny</option>
+                    <option value="shoes">Výběr bot a vybavení</option>
+                    <option value="races">Závody</option>
+                    <option value="training">Tréninkový plán</option>
+                    <option value="other">Jiné</option>
+                  </select>
+                  <div class="invalid-feedback">Vyberte téma.</div>
+                </div>
+
+                <!-- 7: weekly km (input group with suffix) -->
+                <div class="col-md-6">
+                  <label for="weeklyKm" class="form-label">Týdenní objem</label>
+                  <div class="input-group has-validation">
+                    <input type="number" class="form-control" id="weeklyKm" name="weeklyKm" placeholder="20" min="0" max="300" inputmode="numeric">
+                    <span class="input-group-text">km / týden</span>
+                    <div class="invalid-feedback">Zadejte 0–300 km.</div>
+                  </div>
+                </div>
+
+                <!-- 8: level (radio) -->
+                <fieldset class="col-12">
+                  <legend class="form-label fs-6 mb-2">Vaše běžecká úroveň <span class="text-danger">*</span></legend>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="level" id="levelBeginner" value="beginner" required>
+                    <label class="form-check-label" for="levelBeginner">Začátečník</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="level" id="levelHobby" value="hobby">
+                    <label class="form-check-label" for="levelHobby">Rekreační běžec</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="level" id="levelAdvanced" value="advanced">
+                    <label class="form-check-label" for="levelAdvanced">Pokročilý / závodník</label>
+                    <div class="invalid-feedback">Vyberte úroveň.</div>
+                  </div>
+                </fieldset>
+
+                <!-- 9: interests (checkboxes) -->
+                <fieldset class="col-12">
+                  <legend class="form-label fs-6 mb-2">Co vás zajímá?</legend>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" name="interests" id="intRoad" value="road">
+                    <label class="form-check-label" for="intRoad">Silnice</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" name="interests" id="intTrail" value="trail">
+                    <label class="form-check-label" for="intTrail">Trail</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" name="interests" id="intUltra" value="ultra">
+                    <label class="form-check-label" for="intUltra">Ultra</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" name="interests" id="intHealth" value="health">
+                    <label class="form-check-label" for="intHealth">Zdraví a regenerace</label>
+                  </div>
+                </fieldset>
+
+                <!-- 10: message (textarea) -->
                 <div class="col-12">
                   <label for="message" class="form-label">Vaše zpráva <span class="text-danger">*</span></label>
                   <textarea class="form-control" id="message" name="message" rows="4" placeholder="Jak vám můžeme pomoci?" required minlength="10" maxlength="1000"></textarea>
@@ -95,8 +202,21 @@
                   <div class="form-text text-end" id="msgCount">0 / 1000</div>
                 </div>
 
+                <!-- 11: newsletter (switch) + 12: consent (checkbox) -->
+                <div class="col-12">
+                  <div class="form-check form-switch mb-2">
+                    <input class="form-check-input" type="checkbox" role="switch" id="newsletter" name="newsletter">
+                    <label class="form-check-label" for="newsletter">Chci dostávat tipy na trénink e-mailem</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="consent" name="consent" required>
+                    <label class="form-check-label" for="consent">Souhlasím se zpracováním osobních údajů <span class="text-danger">*</span></label>
+                    <div class="invalid-feedback">Bez souhlasu nemůžeme formulář uložit.</div>
+                  </div>
+                </div>
+
                 <div class="col-12 pt-2">
-                  <button type="submit" class="btn btn-primary btn-lg w-100 text-uppercase"><i class="bi bi-send me-2"></i>Odeslat</button>
+                  <button type="submit" class="btn btn-primary btn-lg w-100 text-uppercase"><i class="bi bi-floppy me-2"></i>Uložit</button>
                 </div>
               </div>
             </form>
@@ -115,6 +235,10 @@
       </div>
     </section>
 
+    <!-- ---------- KONEC KONTAKTNÍ FORMULÁŘ ---------- -->
+
+    <!-- ---------- START POTVRZENÍ ULOŽENÍ (TOAST) ---------- -->
+
     <div class="toast-container position-fixed bottom-0 end-0 p-3">
       <div id="savedToast" class="toast align-items-center text-bg-success border-0" role="status" aria-live="polite" aria-atomic="true">
         <div class="d-flex">
@@ -123,7 +247,14 @@
         </div>
       </div>
     </div>
+
+    <!-- ---------- KONEC POTVRZENÍ ULOŽENÍ (TOAST) ---------- -->
+
   </main>
+
+  <!-- ---------- KONEC OBSAH STRÁNKY ---------- -->
+
+  <!-- ---------- START PATIČKA ---------- -->
 
   <footer class="rq-footer mt-auto">
     <div class="container-fluid container-rq px-3 px-sm-4 px-lg-5">
@@ -167,8 +298,15 @@
     </div>
   </footer>
 
+  <!-- ---------- KONEC PATIČKA ---------- -->
+
+  <!-- ---------- START SKRIPTY ---------- -->
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/main.js"></script>
   <script src="js/contact.js"></script>
+
+  <!-- ---------- KONEC SKRIPTY ---------- -->
+
 </body>
 </html>

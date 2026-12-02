@@ -1,15 +1,6 @@
-// Shoe quiz – data and scoring copied from app/vybaveni/_lib/data.ts.
+// Shoe quiz – scoring from app/vybaveni/_lib/data.ts; shoe data lives in data/shoes.json.
 
-const SHOES = [
-  { id: 'nike_pegasus_40', brand: 'Nike', name: 'Pegasus 40', surface: 'hybrid', goal: 'daily', fit: 'standard', priceId: 'budget', priceRange: '2 800 - 3 400 Kč', pros: ['Univerzální dříč', 'Legendární odolnost', 'Skvělá cena'], description: 'Nejoblíbenější bota na světě. Zvládne asfalt i lehké polní cesty. Ideální pro ty, co chtějí jedny boty na všechno.' },
-  { id: 'adidas_adizero_sl', brand: 'Adidas', name: 'Adizero SL', surface: 'road', goal: 'speed', fit: 'standard', priceId: 'budget', priceRange: '2 500 - 3 200 Kč', pros: ['Velmi lehká', 'Pevné usazení nohy', 'Rychlá odezva'], description: 'Vstupenka do světa rychlosti od Adidasu. Lehká bota, která tě v tréninku pošle dopředu.' },
-  { id: 'asics_cumulus_25', brand: 'Asics', name: 'Gel-Cumulus 25', surface: 'road', goal: 'daily', fit: 'standard', priceId: 'budget', priceRange: '3 200 - 3 900 Kč', pros: ['PureGEL™ technologie', 'Měkký došlap', 'Pohodlný svršek'], description: 'Klasika pro každodenní polykání kilometrů. Skvěle tlumí a odpouští chyby v technice.' },
-  { id: 'hoka_clifton_9', brand: 'Hoka', name: 'Clifton 9', surface: 'road', goal: 'daily', fit: 'wide', priceId: 'midrange', priceRange: '4 200 - 4 800 Kč', pros: ['Maximální tlumení', 'Kolébkový tvar podrážky', 'Pohodlí'], description: 'Měkkost, kterou si zamiluješ. Hoka Clifton je synonymem pro komfortní běh, který šetří tvoje klouby.' },
-  { id: 'asics_kayano_30', brand: 'Asics', name: 'Gel-Kayano 30', surface: 'road', goal: 'long', fit: 'stability', priceId: 'midrange', priceRange: '4 800 - 5 500 Kč', pros: ['Nejlepší podpora na trhu', '4D Guidance System', 'Prémiové materiály'], description: 'Král stability. Pokud se ti bortí klenba nebo šlapeš dovnitř (pronace), tohle je nejlepší volba pro tvé zdraví.' },
-  { id: 'on_cloudmonster', brand: 'On', name: 'Cloudmonster', surface: 'road', goal: 'long', fit: 'standard', priceId: 'midrange', priceRange: '4 500 - 5 200 Kč', pros: ['Unikátní design', 'Masivní tlumení', 'Švýcarská kvalita'], description: 'Výrazný vzhled a ještě výraznější tlumení. Cloudmonster tě doslova vystřelí do dalšího kroku.' },
-  { id: 'nike_vaporfly_3', brand: 'Nike', name: 'Vaporfly 3', surface: 'road', goal: 'speed', fit: 'standard', priceId: 'premium', priceRange: '6 500 - 7 500 Kč', pros: ['Karbonový plát', 'Extrémní návratnost energie', 'Neuvěřitelná lehkost'], description: 'Zbraň pro tvoje osobní rekordy. Bota, která změnila svět maratonu. Jen pro ty, co chtějí být nejrychlejší.' },
-  { id: 'hoka_speedgoat_5', brand: 'Hoka', name: 'Speedgoat 5', surface: 'trail', goal: 'long', fit: 'standard', priceId: 'midrange', priceRange: '4 000 - 4 600 Kč', pros: ['Vibram® podrážka', 'Extrémní grip', 'Ochrana v terénu'], description: 'Nejlepší trailová bota současnosti. Podrží tě na kamenech, v blátě i na kořenech.' },
-];
+let SHOES = []; // filled from data/shoes.json before the quiz starts (needs an HTTP server)
 
 const TAGS = { road: 'Silnice', trail: 'Trail', hybrid: 'Kombinace', daily: 'Denní trénink', speed: 'Rychlost a závod', long: 'Dlouhé běhy / Ultra', standard: 'Standardní střih', wide: 'Široký střih', stability: 'Stabilní došlap' };
 
@@ -39,12 +30,10 @@ function getRecommendedShoes(sel) {
     .slice(0, 3);
 }
 
-// Self-check: road + speed + premium → Vaporfly 3 with 80 %.
-console.assert(getRecommendedShoes({ surface: 'road', goal: 'speed', price: 'premium' })[0].id === 'nike_vaporfly_3', 'shoe scoring');
 
 const img = (s) => `img/shoes/${s.id}.webp`;
 
-(function () {
+function initQuiz() {
   let step = 0, selections = {}, allDone = false, results = [], winnerIdx = 0;
   const $ = (id) => document.getElementById(id);
 
@@ -189,4 +178,18 @@ const img = (s) => `img/shoes/${s.id}.webp`;
   $('modalToQuiz').addEventListener('click', () => $('quizReset').click());
 
   renderStep();
-})();
+}
+
+fetch('data/shoes.json')
+  .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then((data) => {
+    SHOES = data;
+    // Self-check: road + speed + premium → Vaporfly 3 with 80 %.
+    console.assert(getRecommendedShoes({ surface: 'road', goal: 'speed', price: 'premium' })[0].id === 'nike_vaporfly_3', 'shoe scoring');
+    initQuiz();
+  })
+  .catch(() => {
+    const msg = '<p class="text-gray text-center mb-0"><i class="bi bi-exclamation-circle me-1"></i>Boty se nepodařilo načíst. Zkuste stránku obnovit.</p>';
+    document.getElementById('quizOptions').innerHTML = msg;
+    document.getElementById('allShoes').innerHTML = msg;
+  });

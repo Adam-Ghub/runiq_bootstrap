@@ -1,5 +1,8 @@
 <!DOCTYPE html>
 <html lang="cs">
+
+<!-- ---------- START HEAD ---------- -->
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,7 +16,13 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
 </head>
+
+<!-- ---------- KONEC HEAD ---------- -->
+
 <body class="theme-orange">
+
+  <!-- ---------- START NAVIGACE (MENU) ---------- -->
+
   <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 btn btn-primary" href="#obsah">Přeskočit na obsah</a>
   <nav class="navbar navbar-expand-lg rq-navbar sticky-top" aria-label="Hlavní navigace">
     <div class="container-fluid container-rq px-3 px-sm-4 px-lg-5">
@@ -38,7 +47,14 @@
     </div>
   </nav>
 
+  <!-- ---------- KONEC NAVIGACE (MENU) ---------- -->
+
+  <!-- ---------- START OBSAH STRÁNKY ---------- -->
+
   <main id="obsah">
+
+    <!-- ---------- START BREADCRUMB ---------- -->
+
     <div class="container-fluid container-rq px-3 px-sm-4 px-lg-5 rq-breadcrumb">
       <nav aria-label="Drobečková navigace">
         <ol class="breadcrumb">
@@ -48,7 +64,10 @@
       </nav>
     </div>
 
-    <!-- Quiz -->
+    <!-- ---------- KONEC BREADCRUMB ---------- -->
+
+    <!-- ---------- START KVÍZ NA BOTY ---------- -->
+
     <section class="container pt-4 pt-lg-5 pb-5" id="quiz">
       <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-5">
         <div class="d-flex gap-2" id="stepDots" aria-hidden="true">
@@ -75,7 +94,10 @@
       </div>
     </section>
 
-    <!-- Results -->
+    <!-- ---------- KONEC KVÍZ NA BOTY ---------- -->
+
+    <!-- ---------- START VÝSLEDKY KVÍZU ---------- -->
+
     <section class="container pb-5 d-none" id="results">
       <div class="d-flex align-items-center justify-content-center gap-2 mb-4">
         <i class="bi bi-trophy text-blue fs-4"></i>
@@ -88,7 +110,10 @@
       </div>
     </section>
 
-    <!-- All shoes + modal -->
+    <!-- ---------- KONEC VÝSLEDKY KVÍZU ---------- -->
+
+    <!-- ---------- START VŠECHNY BOTY ---------- -->
+
     <section class="section bg-surface">
       <div class="container">
         <div class="text-center mb-5">
@@ -98,6 +123,10 @@
         <div class="row g-4 row-cols-1 row-cols-sm-2 row-cols-lg-4" id="allShoes"></div>
       </div>
     </section>
+
+    <!-- ---------- KONEC VŠECHNY BOTY ---------- -->
+
+    <!-- ---------- START MODAL – DETAIL BOTY ---------- -->
 
     <div class="modal fade" id="shoeModal" tabindex="-1" aria-labelledby="shoeModalTitle" aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered modal-lg modal-fullscreen-sm-down">
@@ -114,7 +143,14 @@
         </div>
       </div>
     </div>
+
+    <!-- ---------- KONEC MODAL – DETAIL BOTY ---------- -->
+
   </main>
+
+  <!-- ---------- KONEC OBSAH STRÁNKY ---------- -->
+
+  <!-- ---------- START PATIČKA ---------- -->
 
   <footer class="rq-footer mt-auto">
     <div class="container-fluid container-rq px-3 px-sm-4 px-lg-5">
@@ -158,8 +194,15 @@
     </div>
   </footer>
 
+  <!-- ---------- KONEC PATIČKA ---------- -->
+
+  <!-- ---------- START SKRIPTY ---------- -->
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/main.js"></script>
   <script src="js/shoes.js"></script>
+
+  <!-- ---------- KONEC SKRIPTY ---------- -->
+
 </body>
 </html>
